@@ -15,7 +15,8 @@
   "files": [
     "lib",
     "cordis.patch.yml",
-    "README.md", "README-en.md",
+    "README.md",
+    "README-en.md",
     "LICENSE"
   ],
   "dsh": {
@@ -52,7 +53,10 @@
     "prd",
     "wireframe",
     "tracking",
-    "perrylink"
+    "perrylink",
+    "prototype",
+    "analytics",
+    "product"
   ],
   "license": "Apache-2.0",
   "publishConfig": {

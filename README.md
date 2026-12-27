@@ -1,5 +1,9 @@
 # dsh-prd-proto
 
+[![npm version](https://img.shields.io/npm/v/dsh-prd-proto?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-prd-proto)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-prd-proto?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-prd-proto?ref=badge)
+
 简体中文 | [English](README-en.md)
 
 **面向 DeepSeek Harness 的 PRD 低保真交互原型与埋点漏配核对插件：解析 PRD 流程、生成自带四态切换与“埋点检视模式”的单文件 HTML 线框原型，并确定性交叉核对原型控件与埋点表，杜绝漏埋错埋。**
@@ -33,6 +37,11 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-prd-proto'
 > 解析 `./docs/checkout-prd.md` 的页面与按钮流程，生成一个带四态切换和埋点检视模式的单文件 App 线框原型，再生成标准埋点表并核对有没有漏埋点。
 
 卸载请执行 `dsh plugin --profile <name> remove dsh-prd-proto`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -74,7 +83,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-prd-proto'
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`cordis ^4.0.0`
+- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
 
