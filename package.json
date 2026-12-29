@@ -1,6 +1,6 @@
 {
   "name": "dsh-prd-proto",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "PRD Markdown flow parser, zero-CDN 4-state interactive HTML wireframe generator, and deterministic tracking-spec gap auditor for DeepSeek Harness.",
   "type": "module",
   "main": "./lib/plugin/index.js",
@@ -77,5 +77,13 @@
     "@types/node": "^24.0.0",
     "typescript": "7.0.2"
   },
-  "author": "PerryLink"
+  "author": "PerryLink",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/dsh-prd-proto.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-prd-proto#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-prd-proto/issues"
+  }
 }
