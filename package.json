@@ -1,6 +1,6 @@
 {
   "name": "dsh-prd-proto",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "PRD Markdown flow parser, zero-CDN 4-state interactive HTML wireframe generator, and deterministic tracking-spec gap auditor for DeepSeek Harness.",
   "type": "module",
   "main": "./lib/plugin/index.js",
