@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "PRD 交互线框原型与埋点核对",
+    "description": "面向 DeepSeek Harness 的 PRD 低保真交互原型与埋点漏配核对插件：解析 PRD 页面与控件流、生成零外网 CDN 的四态可点击单文件 HTML 线框原型，并确定性比对漏埋控件与孤儿埋点。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}

@@ -1,85 +1,70 @@
+<div align="center">
+
 # dsh-prd-proto
 
-[简体中文](README.md) | English
+**PRD low-fidelity interactive wireframe and tracking-spec gap auditor for DeepSeek Harness: parses Markdown PRD flows, renders zero-CDN single-file HTML wireframes with 4-state toggles and tracking inspector overlay, and deterministically audits missing or orphan analytics events.**
 
-> PRD flow parser, low-fidelity HTML wireframe renderer, analytics tracking spec generator, and instrumentation gap auditor (`perrylink-prd-proto`).
+[简体中文](README.md) | **English** | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [हिन्दी](README-hi.md) | [Español](README-es.md) | [Português](README-pt.md) | [Français](README-fr.md) | [Deutsch](README-de.md) | [Русский](README-ru.md)
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: Local-only Markdown/PRD parsing and offline HTML wireframe output; zero external calls
-- **License**: Apache-2.0
-<!-- /automd:compat -->
+`v0.1.2` · DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `^24.22.3 || >=26.13.1` · [Apache-2.0](LICENSE) · [Market Details](docs/MARKET-en.md)
 
-## Overview
+</div>
 
-`dsh-prd-proto` bridges the gap between product requirement docs, interactive wireframes, and analytics tracking tables. It parses Markdown PRDs into structured user journeys and edge states, renders clickable offline wireframes, generates event tracking specs, and audits missing funnel instrumentation before engineering sprint kickoff.
+`dsh-prd-proto` (Cordis row ID `perrylink-prd-proto`) serves product managers, analysts, and data product teams. It extracts pages, controls, and transitions from Markdown PRDs, renders offline single-file HTML wireframes (Web / Mini-Program / Mobile App viewports, 4 UI states, and tracking inspector overlay), and deterministically reports `uninstrumented_controls` and `orphan_events`.
 
 ## Quick Start
 
-Install the plugin in DeepSeek Harness:
+1. Install the plugin in your DSH workspace:
 
 ```bash
-dsh plugin add dsh-prd-proto
+dsh plugin --profile <name> add dsh-prd-proto
 ```
 
-Or configure it in `cordis.patch.yml`:
+2. Verify `perrylink-prd-proto` is mounted in your profile:
 
-```yaml
-plugins:
-  perrylink-prd-proto:
-    outputDir: ./prototypes
+```powershell
+dsh --profile <name> --dump-config | Select-String 'perrylink-prd-proto'
 ```
 
-**First prompt to try**:
+3. Try your first prompt:
 
-> Parse `checkout-v2-prd.md` into screen flows, render a clickable offline HTML wireframe, generate the event tracking spec, and audit whether any funnel step lacks an exposure or click event.
+> Parse the pages and button flows in `./docs/checkout-prd.md`, render a single-file App wireframe with 4-state toggles and tracking inspector mode, then generate a tracking spec and audit for missing events.
+
+Uninstall with `dsh plugin --profile <name> remove dsh-prd-proto`. You can also browse and install via the PerryLink catalog source in DSH Desktop Market.
 
 ## Core Capabilities
 
-- **PRD Flow Extraction**: Parses screens, user actions, branch conditions, and error/empty states from Markdown PRDs (`prd_parse_flows`).
-- **Offline HTML Wireframes**: Renders clean, clickable low-fidelity prototypes with zero external dependencies (`prd_render_wireframe`).
-- **Analytics Tracking Spec**: Generates structured event names, trigger conditions, and required properties (`prd_generate_tracking_spec`).
-- **Tracking Gap Auditor**: Detects funnel drop-offs, orphan events, and missing attribution properties (`prd_audit_tracking_gaps`).
+- **Structured PRD Flow Parsing**: Extracts screens, buttons, forms, lists, and navigation transitions from Markdown PRDs.
+- **4-State Wireframes + Tracking Inspector**: Single-file HTML supports Normal, Empty, Loading, and Error states plus a clickable overlay displaying each control's tracking event and properties.
+- **Multi-Viewport Presets**: Supports Web desktop, WeChat Mini-Program, and Mobile App layouts offline with no browser driver or Figma plugin required.
+- **Deterministic Tracking Gap Audit**: Compares wireframe controls against tracking specs via set difference to reliably flag `uninstrumented_controls` and `orphan_events`.
 
-## How It Works
+## Commands, Tools & UI
 
-1. Extract structured screen and transition graphs via `prd_parse_flows`.
-2. Render a reviewable prototype with `prd_render_wireframe`.
-3. Produce the analytics event table (`prd_generate_tracking_spec`) and verify coverage (`prd_audit_tracking_gaps`).
+Registers 4 core tools producing offline-ready HTML wireframes:
 
-## Tools
-
-| Tool | Purpose | Side Effects |
-| --- | --- | --- |
-| `prd_parse_flows` | Parse Markdown PRD into structured screens, transitions, and edge states | Read-only |
-| `prd_render_wireframe` | Render a self-contained clickable low-fidelity HTML wireframe | Writes HTML file |
-| `prd_generate_tracking_spec` | Generate an analytics event tracking spec from parsed PRD flows | Writes spec or returns JSON |
-| `prd_audit_tracking_gaps` | Audit a tracking spec against PRD flows for missing funnel or error events | Read-only |
+| Tool | Risk Level | Purpose |
+| :--- | :--- | :--- |
+| `prd_parse_flows` | R0 (read-only) | Extracts screens, interactive controls, and transitions from Markdown PRDs |
+| `prd_render_wireframe` | R1 (local write) | Renders a zero-CDN single-file HTML wireframe with 4-state toggles and tracking inspector |
+| `prd_generate_tracking_spec` | R0 (read-only) | Generates standardized tracking event and parameter specification tables |
+| `prd_audit_tracking_gaps` | R0 (read-only) | Deterministically flags `uninstrumented_controls` and `orphan_events` |
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `outputDir` | `string` | `./prototypes` | Directory for generated wireframes and tracking specs |
+No extra configuration keys are required. Mounting is handled automatically by `cordis.patch.yml`:
 
-## Security & Privacy Boundaries
+```yaml
+- insert:
+    - id: perrylink-prd-proto
+      name: 'dsh-prd-proto'
+```
 
-- **Local-Only Product IP**: Unreleased PRDs, roadmap specs, and wireframes stay strictly on your machine.
-- **Zero External CDNs**: Generated HTML wireframes open cleanly offline.
+## Security Boundaries & Compatibility
 
-## Compatibility
-
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**Can I run `prd_audit_tracking_gaps` on an existing tracking sheet?**
-Yes. Pass both the parsed PRD flows and your existing event list to pinpoint uninstrumented screens or dead events.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Pairs naturally with `dsh-ab-stat` (experiment design & analysis) and `dsh-bi-canvas` (post-launch dashboards).
+- **Dual-Axis Privacy Boundary**: Axis 1 Execution Isolation is `Plugin Local-Only` (all parsing, HTML generation, and gap auditing run offline locally with zero external CDN assets). Axis 2 End-to-End Data Boundary is `Egress: Unknown (Host-Managed)`.
+- **Scope & Input Boundaries**: Built for low-fidelity review prototypes rather than replacing Figma high-fidelity visual design; convert `.docx` or scanned PRDs via `dsh-ingest` first. Pairs with `dsh-ab-stat`, `dsh-officegen`, and `dsh-doublecheck`.
+- **Compatibility**: DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode); Node.js `^24.22.3 || >=26.13.1`; zero native dependencies.
 
 ## Development & License
 
@@ -88,6 +73,4 @@ pnpm install
 pnpm run check
 ```
 
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+Released under the [Apache-2.0](LICENSE) license.

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "PRD Interactive Wireframe & Tracking Auditor",
+    "description": "PRD Markdown flow parser, zero-CDN 4-state interactive HTML wireframe generator with tracking inspector overlay, and deterministic tracking-spec gap auditor for DeepSeek Harness.",
+    "detail": "docs/MARKET-en.md"
+  }
+}
